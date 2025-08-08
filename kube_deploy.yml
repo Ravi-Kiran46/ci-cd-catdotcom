@@ -1,0 +1,16 @@
+---
+- hosts: kubernetes
+  become: true
+  user: root
+
+  tasks:
+  - name: deploy catdotcomapp on kubernetes
+    command: kubectl apply -f /root/catdotcom-deployment.yml
+    ignore_errors: yes
+
+  - name: create service for catdotcom
+    command: kubectl apply -f /root/catdotcom-service.yml
+    ignore_errors: yes
+
+  - name: update deployment with new pods if image updated in docker hub
+    command: kubectl rollout restart deployment.apps/catdotcom-deployment

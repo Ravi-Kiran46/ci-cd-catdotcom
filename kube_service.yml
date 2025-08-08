@@ -1,0 +1,10 @@
+---
+- hosts: kubernetes
+  become: true
+  user: root
+
+  tasks:
+    - name: Create service for catdotcomapp
+      command: kubectl apply -f /root/catdotcom-service.yml
+      ignore_errors: yes
+

@@ -1,0 +1,8 @@
+localhost
+
+[kubernetes]
+172.31.37.65 ansible_user=ansadmin
+
+[ansible]
+172.31.7.63
+

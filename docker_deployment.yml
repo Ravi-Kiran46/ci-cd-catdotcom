@@ -1,0 +1,18 @@
+---
+- hosts: dockerhost
+
+  tasks:
+  - name: Stop existing container
+    command: docker stop catdotcomapp-server
+    ignore_errors: yes
+
+  - name: Remove the container
+    command: docker rm catdotcomapp-server
+    ignore_errors: yes
+
+  - name: Remove image
+    command: docker rmi ravikiran246/catdotcomapp:latest
+    ignore_errors: yes
+
+  - name: create container
+    command: docker run -d --name catdotcomapp-server -p 8082:8080 ravikiran246/catdotcomapp:latest
