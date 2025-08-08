@@ -1,0 +1,30 @@
+apiVersion: apps/v1 
+kind: Deployment
+metadata:
+  name: catdotcom-deployment
+  labels: 
+     app: catdotcomapp
+
+spec:
+  replicas: 3 
+  selector:
+    matchLabels:
+      app: catdotcomapp
+
+  template:
+    metadata:
+      labels:
+        app: catdotcomapp
+    spec:
+      containers:
+      - name: catdotcom-container
+        image: ravikiran246/catdotcomapp
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+
